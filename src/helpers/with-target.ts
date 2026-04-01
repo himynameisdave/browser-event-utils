@@ -1,10 +1,8 @@
 import noop from './noop';
-import {
-  EventType, EventHandler, $TSFixMe,
-} from '../index.d';
+import { EventType, EventHandler } from '../index.d';
 
 
-export type TEventTarget = EventTarget | HTMLInputElement | $TSFixMe;
+export type TEventTarget = EventTarget | HTMLInputElement;
 export type TWithTargetHandler = (target: TEventTarget, event?: EventType) => void;
 export type TWithTarget = (fn: TWithTargetHandler) => EventHandler;
 
