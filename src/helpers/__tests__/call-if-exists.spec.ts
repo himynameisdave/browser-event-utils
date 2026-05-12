@@ -1,4 +1,5 @@
 import callIfExists from '../call-if-exists';
+import { EventType } from '../../index.d';
 
 
 describe('callIfExists', () => {
@@ -15,6 +16,13 @@ describe('callIfExists', () => {
       preventDefault: jest.fn(),
     };
     const result = callIfExists('doesNotExist')(mockEvent);
+    expect(result).toBeUndefined();
+  });
+  it('does nothing/returns undefined if event[method] is not callable', () => {
+    const mockEvent = {
+      preventDefault: 'not a function',
+    } as unknown as EventType;
+    const result = callIfExists('preventDefault')(mockEvent);
     expect(result).toBeUndefined();
   });
   it('calls event[method] if it exists', () => {
