@@ -1,7 +1,7 @@
 import {
   EventType,
   EventHandler,
-  $TSFixMe,
+  CallableEventMethod,
 } from '../index.d';
 
 
@@ -15,7 +15,7 @@ export type TCallIfExists = (method: string) => EventHandler;
  */
 const callIfExists: TCallIfExists = (method: string = ''): EventHandler => {
   return (event?: EventType): void => {
-    return (event?.[method] as $TSFixMe)?.(); // eslint-disable-line @typescript-eslint/no-unsafe-call
+    return (event?.[method] as CallableEventMethod)?.();
   };
 };
 
