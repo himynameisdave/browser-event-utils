@@ -1,4 +1,4 @@
-import withTarget from './helpers/with-target';
+import withTarget, { TEventTarget } from './helpers/with-target';
 import noop from './helpers/noop';
 import {
   EventType,
@@ -17,7 +17,7 @@ export type TWithTargetValueHandler =
  *  @return {Function} - event handler function
  */
 const withTargetValue = (fn: TWithTargetValueHandler = noop): EventHandler => {
-  return withTarget((target?: HTMLInputElement, event?: EventType): void => {
+  return withTarget((target: TEventTarget, event?: EventType): void => {
     return fn(target?.value, event);
   });
 };

@@ -1,10 +1,11 @@
 import noop from './noop';
-import {
-  EventType, EventHandler, $TSFixMe,
-} from '../index.d';
+import { EventType, EventHandler } from '../index.d';
 
 
-export type TEventTarget = EventTarget | HTMLInputElement | $TSFixMe;
+export type TEventTarget =
+  | (EventTarget & Partial<HTMLInputElement>)
+  | null
+  | undefined;
 export type TWithTargetHandler = (target: TEventTarget, event?: EventType) => void;
 export type TWithTarget = (fn: TWithTargetHandler) => EventHandler;
 
@@ -15,7 +16,7 @@ export type TWithTarget = (fn: TWithTargetHandler) => EventHandler;
  */
 const withTarget: TWithTarget = (fn: TWithTargetHandler = noop): EventHandler => {
   return (event?: EventType): void => {
-    return fn(event?.target, event);
+    return fn(event?.target as TEventTarget, event);
   };
 };
 

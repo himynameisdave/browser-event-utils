@@ -1,4 +1,4 @@
-import withTarget from './helpers/with-target';
+import withTarget, { TEventTarget } from './helpers/with-target';
 import noop from './helpers/noop';
 import {
   EventType,
@@ -17,7 +17,7 @@ export type TWithNumericTargetValueHandler =
  *  @return {Function} - event handler function
  */
 const withNumericTargetValue = (fn: TWithNumericTargetValueHandler = noop): EventHandler => {
-  return withTarget((target?: HTMLInputElement, event?: EventType): void => {
+  return withTarget((target: TEventTarget, event?: EventType): void => {
     const numericValue = Number(target?.value);
     return fn(!Number.isNaN(numericValue) ? numericValue : 0, event);
   });

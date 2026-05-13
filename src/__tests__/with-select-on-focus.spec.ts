@@ -1,5 +1,5 @@
 import withSelectOnFocus from '../with-select-on-focus';
-import { $TSFixMe } from '../index.d';
+import { EventType } from '../index.d';
 
 
 describe('withSelectOnFocus', () => {
@@ -11,7 +11,7 @@ describe('withSelectOnFocus', () => {
       target: {
         select: jest.fn(),
       },
-    } as $TSFixMe;
+    } as EventType;
     withSelectOnFocus()(mockEvent);
     expect(mockEvent.target.select).toHaveBeenCalledTimes(1);
   });
@@ -20,7 +20,7 @@ describe('withSelectOnFocus', () => {
       target: {
         select: jest.fn(),
       },
-    } as $TSFixMe;
+    } as EventType;
     const mockHandler = jest.fn();
     withSelectOnFocus(mockHandler)(mockEvent);
     expect(mockEvent.target.select).toHaveBeenCalledTimes(1);

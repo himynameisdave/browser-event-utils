@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 import withTarget from '../with-target';
-import { EventType, $TSFixMe } from '../../index.d';
+import { EventType } from '../../index.d';
 
 
 describe('withTarget', () => {
@@ -8,9 +8,9 @@ describe('withTarget', () => {
     expect(() => withTarget()()).not.toThrow();
   });
   it('calls the provided method with event.target (if it exists)', () => {
-    const mockEvent: EventType | $TSFixMe = {
+    const mockEvent = {
       target: 'mockEvent',
-    };
+    } as EventType;
     const mock = jest.fn();
     withTarget(mock)(mockEvent);
     expect(mock).toHaveBeenCalledWith(mockEvent.target, mockEvent);

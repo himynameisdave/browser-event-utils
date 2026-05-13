@@ -1,4 +1,4 @@
-import withTarget from './helpers/with-target';
+import withTarget, { TEventTarget } from './helpers/with-target';
 import noop from './helpers/noop';
 import {
   EventType,
@@ -7,7 +7,7 @@ import {
 
 
 export type TWithSelectOnFocus =
-  (target?: HTMLInputElement | null, event?: EventType) => void;
+  (target: TEventTarget, event?: EventType) => void;
 
 /**
  * Attempts to call event.target.select(), if it exists.
@@ -17,8 +17,8 @@ export type TWithSelectOnFocus =
  * @return {Function} - event handler function
  */
 const withSelectOnFocus = (fn: TWithSelectOnFocus = noop): EventHandler => {
-  return withTarget((target?: HTMLInputElement, event?: EventType): void => {
-    target?.select();
+  return withTarget((target: TEventTarget, event?: EventType): void => {
+    target?.select?.();
     return fn(target, event);
   });
 };
