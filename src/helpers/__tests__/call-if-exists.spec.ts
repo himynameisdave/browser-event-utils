@@ -24,4 +24,16 @@ describe('callIfExists', () => {
     callIfExists('preventDefault')(mockEvent);
     expect(mockEvent.preventDefault).toHaveBeenCalled();
   });
+
+  it('preserves the original event receiver when invoking method', () => {
+    const mockEvent = {
+      calledWithCorrectThis: false,
+      markThis(this: { calledWithCorrectThis: boolean }) {
+        this.calledWithCorrectThis = true;
+      },
+    };
+
+    callIfExists('markThis')(mockEvent);
+    expect(mockEvent.calledWithCorrectThis).toBe(true);
+  });
 });

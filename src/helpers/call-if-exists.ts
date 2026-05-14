@@ -16,7 +16,8 @@ const callIfExists: TCallIfExists = (method: string = ''): EventHandler => {
   return (event?: EventType): void => {
     const maybeMethod = event?.[method];
     if (typeof maybeMethod === 'function') {
-      maybeMethod();
+      // Preserve the original receiver for methods that depend on `this`.
+      maybeMethod.call(event);
     }
   };
 };
