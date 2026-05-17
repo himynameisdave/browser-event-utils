@@ -1,6 +1,4 @@
 import withSelectOnFocus from '../with-select-on-focus';
-import { $TSFixMe } from '../index.d';
-
 
 describe('withSelectOnFocus', () => {
   it('does not fall over with bad values', () => {
@@ -11,7 +9,7 @@ describe('withSelectOnFocus', () => {
       target: {
         select: jest.fn(),
       },
-    } as $TSFixMe;
+    } as unknown as Event;
     withSelectOnFocus()(mockEvent);
     expect(mockEvent.target.select).toHaveBeenCalledTimes(1);
   });
@@ -20,7 +18,7 @@ describe('withSelectOnFocus', () => {
       target: {
         select: jest.fn(),
       },
-    } as $TSFixMe;
+    } as unknown as Event;
     const mockHandler = jest.fn();
     withSelectOnFocus(mockHandler)(mockEvent);
     expect(mockEvent.target.select).toHaveBeenCalledTimes(1);
